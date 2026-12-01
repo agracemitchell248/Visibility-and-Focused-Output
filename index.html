@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Visibility &amp; Focused Output | The Liberation Series</title>
+<meta name="description" content="Understand what happens inside you when it&#x27;s time to be seen, step out of &#x27;booked and busy,&#x27; and point your visibility at one anchor offer.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root {
+  --ink: #203445; --gold: #dfb852; --gold-light: #f0cd7a; --ember: #d56439; --sage: #acc95d;
+  --parchment: #f5efe3; --cream: #faf6ee; --charcoal: #2c2c2c; --mid: #6b6b6b; --border: #e0d8cc;
+  --gold-bg: #fdf6e3; --ember-bg: #fdf0ea; --sage-bg: #f5f8ec;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: var(--charcoal); }
+
+.page { display: flex; flex-direction: column; height: 100svh; height: 100dvh; max-width: 480px; margin: 0 auto; padding: 0.6rem 1rem 0.5rem; overflow: hidden; }
+.header { text-align: center; margin-bottom: 0.4rem; flex-shrink: 0; }
+.logo-img { height: 26px; }
+.logo-sub { font-size: 0.62rem; font-weight: 300; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+.progress-wrap { margin-bottom: 0.5rem; flex-shrink: 0; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.66rem; color: rgba(255,255,255,0.45); margin-bottom: 0.25rem; }
+.progress-track { height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+.progress-fill { height: 3px; background: linear-gradient(90deg, var(--ember), var(--gold)); border-radius: 2px; transition: width 0.5s ease; width: 0%; }
+
+.card { background: var(--cream); border-radius: 18px; width: 100%; flex: 1; min-height: 0; box-shadow: 0 8px 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow: hidden; }
+.screen { display: none; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+.screen.active { display: flex; }
+.card-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 1rem 1.1rem 0.7rem; }
+
+.section-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); opacity: 0.35; line-height: 1; margin-bottom: 0.12rem; }
+.eyebrow { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); margin-bottom: 0.28rem; }
+.screen-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.08rem; line-height: 1.22; color: var(--ink); margin-bottom: 0.5rem; }
+.screen-desc { font-size: 0.78rem; line-height: 1.42; color: var(--charcoal); margin-bottom: 0.55rem; }
+.divider { height: 1px; background: var(--border); margin: 0.6rem 0; }
+
+.safety-box { background: var(--gold-bg); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; padding: 0.6rem 0.85rem; margin: 0.5rem 0; }
+.safety-box p { font-size: 0.74rem; line-height: 1.5; color: #4a3a1a; margin-bottom: 0.22rem; }
+.safety-box p:last-child { margin-bottom: 0; }
+
+.pull-quote { font-family: 'Playfair Display', serif; font-size: 0.85rem; font-style: italic; line-height: 1.42; color: var(--ink); border-left: 3px solid var(--ember); padding: 0.55rem 0.85rem; margin: 0.6rem 0; background: var(--ember-bg); border-radius: 0 10px 10px 0; }
+.pull-quote strong { color: var(--ember); font-style: normal; }
+
+.reflect-block { background: var(--ember-bg); border-radius: 10px; padding: 0.65rem 0.75rem; margin: 0.55rem 0; border-left: 4px solid var(--ember); }
+.reflect-label { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); margin-bottom: 0.25rem; }
+.reflect-question { font-size: 0.77rem; line-height: 1.4; color: var(--charcoal); margin-bottom: 0.42rem; }
+
+textarea { width: 100%; min-height: 52px; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.5rem 0.6rem; font-family: 'DM Sans', sans-serif; font-size: 0.79rem; resize: none; background: var(--cream); color: var(--charcoal); line-height: 1.4; }
+textarea:focus { outline: none; border-color: var(--ember); }
+textarea::placeholder { color: #b0a898; font-style: italic; }
+
+.nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 1.15rem; border-top: 1px solid var(--border); background: var(--cream); gap: 0.6rem; flex-shrink: 0; }
+.btn { padding: 0.55rem 1.1rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; cursor: pointer; border: none; }
+.btn-primary { background: var(--ember); color: #fff; }
+.btn-ghost { background: transparent; color: var(--mid); border: 1.5px solid var(--border); }
+.completion-icon { font-size: 1.7rem; color: var(--gold); margin-bottom: 0.5rem; }
+
+/* body cards (five bodies) */
+.body-card { background: var(--cream); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 4px; padding: 0.7rem 0.8rem; margin-bottom: 0.5rem; }
+.body-card h3 { font-family: 'Playfair Display', serif; font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+.body-card p { font-size: 0.78rem; color: var(--charcoal); line-height: 1.45; }
+
+/* meditation player */
+.meditation-player { background: var(--gold-bg); border: 1px solid rgba(201,146,42,0.25); border-radius: 14px; padding: 0.8rem 0.85rem 0.7rem; margin: 0.4rem 0; }
+.player-visual { margin-bottom: 0.5rem; opacity: 0.75; }
+.player-time-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.66rem; color: var(--mid); }
+.player-progress-wrap { flex: 1; cursor: pointer; padding: 6px 0; }
+.player-progress-track { height: 3px; background: rgba(32,52,69,0.12); border-radius: 2px; position: relative; }
+.player-progress-fill { height: 100%; width: 0%; background: linear-gradient(to right, var(--ember), var(--gold)); border-radius: 2px; }
+.player-progress-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); position: absolute; top: 50%; left: 0%; transform: translate(-50%,-50%); box-shadow: 0 0 6px rgba(201,146,42,0.5); }
+.player-controls { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.player-btn { background: none; border: none; cursor: pointer; color: var(--mid); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; }
+.play-btn { width: 46px !important; height: 46px !important; border-radius: 50% !important; background: rgba(201,146,42,0.15) !important; border: 1px solid rgba(201,146,42,0.35) !important; color: var(--ember) !important; }
+.play-btn.playing { box-shadow: 0 0 16px rgba(201,146,42,0.3) !important; }
+
+/* shock response selector */
+.response-grid { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.5rem 0; }
+.response-btn { display: flex; align-items: center; gap: 0.5rem; background: var(--cream); border: 1.5px solid var(--border); border-radius: 10px; padding: 0.5rem 0.65rem; text-align: left; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.response-btn .emoji { font-size: 1.1rem; }
+.response-btn .label { font-weight: 500; font-size: 0.8rem; color: var(--ink); display: block; }
+.response-btn .desc { font-size: 0.68rem; color: var(--mid); display: block; }
+.response-btn.selected { border-color: var(--ember); background: var(--ember-bg); }
+.response-reveal { display: none; background: var(--sage-bg); border-radius: 10px; padding: 0.6rem 0.75rem; margin-top: 0.4rem; font-size: 0.76rem; color: var(--charcoal); line-height: 1.45; }
+.response-reveal.visible { display: block; }
+.response-reveal strong { color: #5a7a2a; }
+
+.ancestor-prompt { background: var(--cream); border: 1px solid var(--border); border-top: 3px solid var(--ember); border-radius: 4px; padding: 0.7rem 0.75rem 0.6rem; margin: 0.5rem 0; }
+.ancestor-prompt h4 { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: var(--ember); margin-bottom: 0.25rem; }
+.ancestor-prompt p.intro { font-size: 0.72rem; color: var(--mid); margin-bottom: 0.4rem; }
+
+/* audit row screens */
+.audit-block { border-radius: 10px; padding: 0.65rem 0.75rem; margin-bottom: 0.5rem; }
+.audit-block.old-block { background: #fbeee6; border-left: 4px solid var(--ember); }
+.audit-block.new-block { background: #eef6e6; border-left: 4px solid var(--sage); }
+.audit-block-label { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.25rem; font-weight: 600; }
+.old-block .audit-block-label { color: var(--ember); }
+.new-block .audit-block-label { color: #5a8a2a; }
+.audit-block h3 { font-family: 'Playfair Display', serif; font-size: 0.92rem; margin-bottom: 0.28rem; }
+.old-block h3 { color: #a04a20; }
+.new-block h3 { color: #3a6a1a; }
+.audit-block p { font-size: 0.76rem; line-height: 1.42; color: var(--charcoal); margin-bottom: 0.4rem; }
+.pip-row { display: flex; align-items: center; gap: 0.3rem; }
+.pip-row-tip { font-size: 0.65rem; color: var(--mid); margin-right: 0.3rem; }
+.pip { width: 15px; height: 15px; border-radius: 50%; cursor: pointer; flex-shrink: 0; }
+.old-block .pip { background: rgba(213,100,57,0.18); border: 1px solid rgba(213,100,57,0.35); }
+.old-block .pip.filled { background: var(--ember); border-color: var(--ember); }
+.new-block .pip { background: rgba(172,201,93,0.2); border: 1px solid rgba(90,140,42,0.35); }
+.new-block .pip.filled { background: #5a8a2a; border-color: #5a8a2a; }
+.gap-message { display: none; font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.76rem; color: var(--mid); line-height: 1.45; background: var(--cream); border-radius: 8px; padding: 0.5rem 0.65rem; margin-top: 0.3rem; }
+.gap-message.visible { display: block; }
+
+.summary-btn-wrap { text-align: center; margin: 0.6rem 0; }
+.summary-btn { background: linear-gradient(135deg,#eef6e6,#dcefd0); border: 1px solid rgba(90,140,42,0.35); color: #3a6a1a; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.55rem 1.1rem; border-radius: 40px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+.summary-box { display: none; margin-top: 0.5rem; }
+.summary-box.visible { display: block; }
+.summary-card { border-radius: 10px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
+.summary-card.celebrate { background: #eef6e6; border-left: 4px solid #5a8a2a; }
+.summary-card.grip { background: #fbeee6; border-left: 4px solid var(--ember); }
+.summary-card.living { background: #eef6e6; border-left: 4px solid #5a8a2a; }
+.summary-card.affirm { background: var(--gold-bg); text-align: center; }
+.summary-card-label { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.3rem; font-weight: 600; }
+.summary-card p { font-size: 0.78rem; line-height: 1.45; color: var(--charcoal); }
+.summary-card ul { margin: 0.3rem 0 0 1.1rem; font-size: 0.74rem; line-height: 1.6; color: var(--charcoal); }
+
+/* regulation / orb breathing */
+.reg-steps { display: flex; flex-direction: column; gap: 0.32rem; margin: 0.5rem 0; }
+.reg-step { display: flex; gap: 0.5rem; align-items: flex-start; }
+.reg-step-num { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--sage); display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 500; color: #5a8a2a; flex-shrink: 0; }
+.reg-step p { font-size: 0.74rem; color: var(--charcoal); line-height: 1.4; margin: 0; }
+
+.orb-container { background: var(--ink); border-radius: 14px; padding: 0.8rem; text-align: center; margin: 0.5rem 0; }
+.orb-wrap { position: relative; width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; }
+#orbSvg { width: 150px; height: 150px; }
+.orb-phase { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.85rem; color: rgba(255,255,255,0.9); margin-top: 0.35rem; min-height: 20px; }
+.orb-count { font-size: 1.6rem; font-weight: 700; font-family: 'Playfair Display', serif; color: rgba(255,255,255,0.92); min-height: 30px; }
+.orb-round { font-size: 0.65rem; color: rgba(255,255,255,0.45); margin-bottom: 0.3rem; }
+#boxStartBtn { display: inline-flex; align-items: center; gap: 8px; background: rgba(172,201,93,0.25); border: 1.5px solid var(--sage); border-radius: 40px; padding: 0.55rem 1.3rem; color: var(--sage); font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.8rem; cursor: pointer; margin-top: 0.3rem; }
+#boxStopBtn { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.5); padding: 6px 20px; border-radius: 8px; cursor: pointer; font-size: 0.72rem; margin-top: 0.4rem; }
+
+.completed-box { margin: 0.6rem 0; padding: 0.65rem 0.8rem; background: var(--gold-bg); border-radius: 10px; border-left: 4px solid var(--gold); text-align: left; }
+.completed-box .label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a0803a; margin-bottom: 0.35rem; }
+.completed-box p { font-size: 0.75rem; line-height: 1.5; color: var(--charcoal); }
+
+.download-card { margin-top: 0.7rem; background: var(--ink); border-radius: 14px; padding: 0.85rem; text-align: center; }
+.download-card p.title { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 0.88rem; color: #fff; margin-bottom: 0.28rem; }
+.download-card p.desc { font-size: 0.7rem; color: rgba(255,255,255,0.55); line-height: 1.4; margin-bottom: 0.65rem; }
+.btn-download { display: block; width: 100%; background: var(--ember); color: #fff; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.8rem; padding: 0.65rem; border-radius: 10px; border: none; cursor: pointer; }
+
+.tea-cta { margin-top: 0.65rem; padding: 0.85rem; background: linear-gradient(135deg, #2a4560, #203445); border: 1px solid rgba(223,184,82,0.25); border-radius: 14px; text-align: center; }
+.tea-cta .label { font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
+.tea-cta h3 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.98rem; color: #fff; margin-bottom: 0.45rem; }
+.btn-rise { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 600; font-size: 0.76rem; padding: 9px 22px; border-radius: 50px; text-decoration: none; }
+
+.video-wrapper { position: relative; width: 100%; max-width: 400px; margin: 0.6rem auto; border-radius: 10px; overflow: hidden; background: #000; }
+.video-wrapper video { display: block; width: 100%; height: auto; }
+.video-play-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(0,0,0,0.35); border: none; padding: 0; cursor: pointer; color: #fff; text-align: center; transition: opacity 0.2s ease; }
+.video-play-overlay.hidden { opacity: 0; pointer-events: none; }
+.video-play-button { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(0,0,0,0.24); }
+.video-play-button svg { width: 22px; height: 22px; fill: #111; }
+.video-hint { font-size: 0.68rem; background: rgba(0,0,0,0.55); border-radius: 999px; padding: 4px 10px; }
+
+:root { --teal: #5da0af; --teal-bg: #e8f4f6; --teal-dark: #3a7a8a; }
+.field { margin: 0.45rem 0; }
+.field-label { display: block; font-size: 0.74rem; font-weight: 500; color: var(--ink); line-height: 1.35; margin-bottom: 0.25rem; }
+.text-in { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.5rem 0.6rem; font-family: 'DM Sans', sans-serif; font-size: 0.79rem; background: var(--cream); color: var(--charcoal); }
+.text-in:focus { outline: none; border-color: var(--ember); }
+.text-in::placeholder { color: #b0a898; font-style: italic; }
+select.text-in { appearance: auto; }
+.num-row { display: flex; gap: 0.5rem; }
+.num-row > .field { flex: 1; min-width: 0; }
+.helper { font-size: 0.68rem; color: var(--mid); line-height: 1.4; margin: 0.15rem 0 0.35rem; font-style: italic; }
+.chip-grid { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0 0.5rem; }
+.chip { background: var(--cream); border: 1.5px solid var(--border); border-radius: 999px; padding: 0.42rem 0.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.74rem; line-height: 1.25; color: var(--ink); cursor: pointer; text-align: left; }
+.chip.selected { background: var(--ember); border-color: var(--ember); color: #fff; }
+.chip-grid.days { flex-wrap: nowrap; gap: 0.25rem; }
+.chip-grid.days .chip { flex: 1; min-width: 0; padding: 0.42rem 0; text-align: center; }
+.info-card { background: var(--cream); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 4px; padding: 0.6rem 0.75rem; margin-bottom: 0.45rem; }
+.info-card h3 { font-family: 'Playfair Display', serif; font-size: 0.86rem; font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; }
+.info-card p { font-size: 0.75rem; color: var(--charcoal); line-height: 1.42; }
+.info-card.teal { border-left-color: var(--teal); } .info-card.ember { border-left-color: var(--ember); } .info-card.sage { border-left-color: var(--sage); }
+.affirm-box { background: var(--gold-bg); border-radius: 10px; padding: 0.6rem 0.8rem; margin: 0.55rem 0; text-align: center; }
+.affirm-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.82rem; color: var(--ink); line-height: 1.45; margin: 0.15rem 0; }
+.stage-grid { display: flex; flex-direction: column; gap: 0.32rem; margin: 0.45rem 0; }
+.stage-card { display: flex; gap: 0.55rem; align-items: flex-start; width: 100%; background: var(--cream); border: 1.5px solid var(--border); border-radius: 10px; padding: 0.5rem 0.65rem; text-align: left; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.sc-check { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.62rem; color: transparent; margin-top: 1px; }
+.sc-body { display: flex; flex-direction: column; gap: 0.1rem; }
+.sc-title { font-weight: 500; font-size: 0.8rem; color: var(--ink); }
+.sc-meta { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); }
+.sc-desc { font-size: 0.7rem; color: var(--mid); line-height: 1.35; }
+.stage-card.selected { border-color: var(--ember); background: var(--ember-bg); }
+.stage-card.selected .sc-check { background: var(--ember); border-color: var(--ember); color: #fff; }
+.calc-msg { display: none; font-size: 0.75rem; line-height: 1.45; color: var(--charcoal); background: var(--sage-bg); border-left: 3px solid var(--sage); border-radius: 0 10px 10px 0; padding: 0.55rem 0.75rem; margin: 0.5rem 0; }
+.calc-msg.visible { display: block; }
+.calc-msg.warm { background: var(--ember-bg); border-left-color: var(--ember); }
+.plan-card { background: var(--ink); color: #fff; border-radius: 14px; padding: 0.85rem 0.9rem; margin: 0.55rem 0; }
+.plan-card .plan-label { font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem; }
+.plan-card .plan-row { margin-bottom: 0.5rem; }
+.plan-card .plan-k { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.plan-card .plan-v { font-family: 'Playfair Display', serif; font-size: 0.86rem; line-height: 1.4; color: #fff; white-space: pre-wrap; }
+.download-link { display: block; text-align: center; margin: 0.55rem 0; padding: 0.55rem; border: 1.5px dashed var(--teal); border-radius: 10px; color: var(--teal-dark); font-size: 0.75rem; font-weight: 500; text-decoration: none; background: var(--teal-bg); }
+.screen-desc strong { color: var(--ink); }
+
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin: 0.5rem 0; }
+.quad-cell { border-radius: 10px; padding: 0.55rem 0.6rem; }
+.quad-cell p { font-size: 0.68rem; line-height: 1.38; color: var(--charcoal); }
+.q-tag { font-size: 0.56rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem; }
+.q1 { background: var(--gold-bg); border-left: 3px solid var(--gold); } .q1 .q-tag { color: #a0803a; }
+.q2 { background: var(--sage-bg); border-left: 3px solid var(--sage); } .q2 .q-tag { color: #5a8a2a; }
+.q3 { background: var(--ember-bg); border-left: 3px solid var(--ember); } .q3 .q-tag { color: var(--ember); }
+.q4 { background: #f1f3f5; border-left: 3px solid #b8c0c8; } .q4 .q-tag { color: var(--mid); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="header">
+    <img class="logo-img" src="assets/images/unbroken-logo-white.png" alt="Unbroken">
+    <div class="logo-sub">The Liberation Series</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span id="stepLabel">Step 1 of 13</span><span id="stepPct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="card">
+
+    <!-- 1 -->
+    <div class="screen active" id="screen1">
+      <div class="card-body">
+        <div class="eyebrow">Welcome</div>
+        <h1 class="screen-title">Visibility &amp; Focused Output</h1>
+        <div class="video-wrapper">
+          <video id="welcome-video" controls playsinline webkit-playsinline preload="metadata" poster="assets/images/the-internal-environment-of-visibility-poster.jpg">
+            <source src="assets/video/the-internal-environment-of-visibility.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button class="video-play-overlay" type="button" aria-label="Play video: The Internal Environment of Visibility">
+            <span class="video-play-button"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-hint">Tap to play</span>
+          </button>
+        </div>
+        <p class="screen-desc">Visibility isn&rsquo;t just about posting more. It&rsquo;s about understanding the patterns that show up when it&rsquo;s time to share your work, invite people in, and stand next to your own offers.</p>
+        <p class="screen-desc">By the end, you&rsquo;ll have a gentler, more honest relationship with visibility, and a simple, focused place to point your energy.</p>
+        <div class="safety-box">
+          <p>&#10022; This space is entirely yours. Nothing you write here is wrong.</p>
+          <p>&#10022; Go at the pace your body allows. You can pause, breathe, or step away at any time.</p>
+          <p>&#10022; Nothing you write is sent anywhere. At the end you can download your reflections to keep.</p>
+        </div>
+      </div>
+      <div class="nav-bar"><span></span><button class="btn btn-primary" type="button" onclick="advance(2)">Begin &rarr;</button></div>
+    </div>
+    <!-- 2 -->
+    <div class="screen" id="screen2">
+      <div class="card-body">
+        <div class="eyebrow">Opening Practice &middot; Softening Into Being Seen</div><h1 class="screen-title">Begin here, with your breath.</h1>
+        <p class="screen-desc">Find a comfortable position. In this short meditation, you&rsquo;ll remember a time you felt genuinely seen, and imagine your work as a small, steady light.</p>
+        <div class="meditation-player">
+          <div class="player-visual"><svg id="waveformSvg" viewBox="0 0 400 60" width="100%" height="46" preserveAspectRatio="none"><g id="waveGroup"></g></svg></div>
+          <div class="player-time-row">
+            <span id="playerCurrent">0:00</span>
+            <div class="player-progress-wrap" id="progressWrap"><div class="player-progress-track"><div class="player-progress-fill" id="progressFill2"></div><div class="player-progress-thumb" id="progressThumb"></div></div></div>
+            <span id="playerDuration">0:00</span>
+          </div>
+          <div class="player-controls">
+            <button class="player-btn" type="button" onclick="skipMeditation(-15)" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg><span style="font-size:0.55rem;">15s</span></button>
+            <button class="player-btn play-btn" type="button" id="playBtn" onclick="toggleMeditation()" aria-label="Play or pause the meditation"><svg id="playIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+            <button class="player-btn" type="button" onclick="skipMeditation(15)" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg><span style="font-size:0.55rem;">15s</span></button>
+          </div>
+          <audio id="meditationAudio" preload="metadata"><source src="assets/audio/softening-into-being-seen.mp3" type="audio/mpeg"></audio>
+        </div>
+        <div class="affirm-box"><p>&ldquo;It is safe for my work to be seen.&rdquo;</p><p>&ldquo;I do not have to perform to be valuable.&rdquo;</p></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(1)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(3)">Continue &rarr;</button></div>
+    </div>
+    <!-- 3 -->
+    <div class="screen" id="screen3" data-section="Opening Practice">
+      <div class="card-body">
+        <div class="eyebrow">Opening Practice</div><h1 class="screen-title">What did you notice?</h1>
+        <p class="screen-desc">Even a small softening counts.</p>
+        <div class="reflect-block"><div class="reflect-label">Written Reflection</div><div class="reflect-question">As you imagined your work as a steady light, what did you notice in your body?</div><textarea id="after_med" rows="4" placeholder="Write what comes..." data-pdf="As you imagined your work as a steady light, what did you notice in your body?"></textarea></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(2)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(4)">Continue &rarr;</button></div>
+    </div>
+    <!-- 4 -->
+    <div class="screen" id="screen4">
+      <div class="card-body">
+        <div class="section-num">01</div><div class="eyebrow">The Teaching</div><h1 class="screen-title">Busy is not the same as visible.</h1>
+        <div class="video-wrapper">
+          <video id="teaching-video" controls playsinline webkit-playsinline preload="metadata" poster="assets/images/urgent-vs-important-poster.jpg">
+            <source src="assets/video/urgent-vs-important.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button class="video-play-overlay" type="button" aria-label="Play video: Urgent vs. Important and Being Booked and Busy">
+            <span class="video-play-button"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-hint">Tap to play</span>
+          </button>
+        </div>
+        <p class="screen-desc">Most entrepreneurs are drowning in urgent tasks, notifications, emails, messages, small fires, while the important work quietly gets ignored. The important work is usually what moves your business forward: creating the offer that actually pays you, building the assets that help people understand it, and consistently inviting people into it.</p>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(3)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(5)">Continue &rarr;</button></div>
+    </div>
+    <!-- 5 -->
+    <div class="screen" id="screen5">
+      <div class="card-body">
+        <div class="section-num">01</div><div class="eyebrow">The Teaching &middot; The Four Boxes</div><h1 class="screen-title">Where does your time actually go?</h1>
+        <div class="quad">
+          <div class="quad-cell q1"><div class="q-tag">Important &middot; Urgent</div><p>Today&rsquo;s client sessions, a deadline you&rsquo;ve already committed to. They matter, and they&rsquo;re time-sensitive.</p></div>
+          <div class="quad-cell q2"><div class="q-tag">Important &middot; Not urgent</div><p>Where your long-term success lives: the sales page, your email list, your core videos, refining your main offer. These rarely scream for attention.</p></div>
+          <div class="quad-cell q3"><div class="q-tag">Urgent &middot; Not important</div><p>&ldquo;Booked and busy&rdquo;: constantly responding, checking, reacting, posting things that don&rsquo;t really build anything.</p></div>
+          <div class="quad-cell q4"><div class="q-tag">Not urgent &middot; Not important</div><p>Avoidance and numbing. Not wrong, just information about your capacity and your patterns.</p></div>
+        </div>
+        <blockquote class="pull-quote">"You don&rsquo;t need to do everything. You need to focus on the <strong>right things</strong>."</blockquote>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(4)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(6)">Continue &rarr;</button></div>
+    </div>
+    <!-- 6 -->
+    <div class="screen" id="screen6" data-section="My Current Visibility Pattern">
+      <div class="card-body">
+        <div class="section-num">02</div><div class="eyebrow">My Current Visibility Pattern</div><h1 class="screen-title">When it&rsquo;s time to be seen, what do you tend to do?</h1>
+        <p class="screen-desc">Tap any that feel familiar. There&rsquo;s no wrong answer; each one has been protecting you somehow.</p>
+        <div class="chip-grid " id="vis_pattern" data-pdf="When it&#x27;s time to show up and be seen, I tend to" data-req-group=".selected"><button type="button" class="chip" data-value="Over-prepare / over-research" onclick="toggleChip(this)">Over-prepare / over-research</button><button type="button" class="chip" data-value="Post randomly" onclick="toggleChip(this)">Post randomly</button><button type="button" class="chip" data-value="Disappear" onclick="toggleChip(this)">Disappear</button><button type="button" class="chip" data-value="Do everything except the real thing" onclick="toggleChip(this)">Do everything except the real thing</button></div>
+        <div class="field" data-optional><label class="field-label" for="vis_other">Something else? (optional)</label><input class="text-in" type="text" id="vis_other" placeholder="In my own words..." data-pdf="My visibility pattern, in my own words" autocomplete="off"></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(5)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(7)">Continue &rarr;</button></div>
+    </div>
+    <!-- 7 -->
+    <div class="screen" id="screen7" data-section="My Current Visibility Pattern">
+      <div class="card-body">
+        <div class="section-num">02</div><div class="eyebrow">My Current Visibility Pattern</div>
+        <div class="reflect-block"><div class="reflect-question">What thoughts come up when you imagine inviting people to work with you?</div><textarea id="vis_thoughts" rows="3" placeholder="Write what comes..." data-pdf="What thoughts come up when you imagine inviting people to work with you?"></textarea></div>
+        <div class="reflect-block"><div class="reflect-question">What sensations show up in your body when you think about being visible?</div><textarea id="vis_body" rows="3" placeholder="Chest, throat, stomach, breath..." data-pdf="What sensations show up in your body when you think about being visible?"></textarea></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(6)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(8)">Continue &rarr;</button></div>
+    </div>
+    <!-- 8 -->
+    <div class="screen" id="screen8" data-section="Urgent vs. Important">
+      <div class="card-body">
+        <div class="section-num">03</div><div class="eyebrow">Urgent vs. Important &middot; Visibility Edition</div><h1 class="screen-title">Name the busywork, and the real work.</h1>
+        <div class="reflect-block"><div class="reflect-question">List 3&ndash;5 urgent tasks you spend time on that don&rsquo;t really grow your business.</div><textarea id="urgent_list" rows="4" placeholder="e.g. checking stats, answering every DM instantly, tweaking graphics over and over" data-pdf="List 3&amp;ndash;5 urgent tasks you spend time on that don&amp;rsquo;t really grow your business."></textarea></div>
+        <div class="reflect-block"><div class="reflect-question">List 3&ndash;5 important but not urgent tasks that <em>would</em> grow your business.</div><textarea id="important_list" rows="4" placeholder="e.g. finishing your sales page, building an email welcome sequence, reaching out to a few aligned collaborators" data-pdf="List 3&amp;ndash;5 important but not urgent tasks that &lt;em&gt;would&lt;/em&gt; grow your business."></textarea></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(7)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(9)">Continue &rarr;</button></div>
+    </div>
+    <!-- 9 -->
+    <div class="screen" id="screen9" data-section="Urgent vs. Important">
+      <div class="card-body">
+        <div class="section-num">03</div><div class="eyebrow">Urgent vs. Important &middot; Visibility Edition</div><h1 class="screen-title">Choose one to protect.</h1>
+        <p class="screen-desc">Look back at your important-but-not-urgent list. Choose <strong>one</strong> task you&rsquo;re willing to protect time for this week.</p>
+        <div class="calc-msg visible" id="importantEcho"></div>
+        <div class="field"><label class="field-label" for="protect_task">The one task I&rsquo;ll protect time for this week:</label><input class="text-in" type="text" id="protect_task" placeholder="Write it here..." data-pdf="The one task I&amp;rsquo;ll protect time for this week:" autocomplete="off"></div>
+        <div class="field"><label class="field-label" for="protect_when">When will it go on my calendar?</label><input class="text-in" type="text" id="protect_when" placeholder="e.g. Tuesday, 9-11 am" data-pdf="When will it go on my calendar?" autocomplete="off"></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(8)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(10)">Continue &rarr;</button></div>
+    </div>
+    <!-- 10 -->
+    <div class="screen" id="screen10" data-section="My Anchor Offer">
+      <div class="card-body">
+        <div class="section-num">04</div><div class="eyebrow">My Anchor Offer</div><h1 class="screen-title">Give your visibility a clear place to point.</h1>
+        <p class="screen-desc">An anchor offer is the one main offer designed to reliably generate income in this season. Everything you share can point back to it.</p>
+        <div class="reflect-block"><div class="reflect-question">What is the <strong>one</strong> main offer I want to be known for in this season?</div><textarea id="offer" rows="2" placeholder="Write it here..." data-pdf="What is the &lt;strong&gt;one&lt;/strong&gt; main offer I want to be known for in this season?"></textarea></div>
+        <div class="reflect-block"><div class="reflect-question">What problem does it solve, and for whom?</div><textarea id="offer_for" rows="3" placeholder="Write what comes..." data-pdf="What problem does it solve, and for whom?"></textarea></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(9)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(11)">Continue &rarr;</button></div>
+    </div>
+    <!-- 11 -->
+    <div class="screen" id="screen11" data-section="My Anchor Offer">
+      <div class="card-body">
+        <div class="section-num">04</div><div class="eyebrow">My Anchor Offer</div>
+        <div class="reflect-block"><div class="reflect-question">One sale of this offer will cover which real expense in my life or business?</div><textarea id="offer_expense" rows="2" placeholder="e.g. my rent, my childcare, my software for the year" data-pdf="One sale of this offer will cover which real expense in my life or business?"></textarea></div>
+        <div class="reflect-block"><div class="reflect-question">What is the simplest way I can invite people into this offer right now?</div><textarea id="offer_invite" rows="3" placeholder="Write what comes..." data-pdf="What is the simplest way I can invite people into this offer right now?"></textarea></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(10)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(12)">Continue &rarr;</button></div>
+    </div>
+    <!-- 12 -->
+    <div class="screen" id="screen12">
+      <div class="card-body">
+        <div class="section-num">05</div><div class="eyebrow">My Visibility Focus</div><h1 class="screen-title">Here&rsquo;s where your energy goes now.</h1>
+        <div class="plan-card">
+          <div class="plan-label">&#10022; My Visibility Focus</div>
+          <div class="plan-row"><div class="plan-k">My anchor offer</div><div class="plan-v" id="f_offer"></div></div>
+          <div class="plan-row"><div class="plan-k">It helps</div><div class="plan-v" id="f_for"></div></div>
+          <div class="plan-row"><div class="plan-k">One sale covers</div><div class="plan-v" id="f_expense"></div></div>
+          <div class="plan-row"><div class="plan-k">The work I&rsquo;m protecting this week</div><div class="plan-v" id="f_task"></div></div>
+          <div class="plan-row"><div class="plan-k">My simplest invitation</div><div class="plan-v" id="f_invite"></div></div>
+        </div>
+        <div class="affirm-box"><p>&ldquo;It is safe for my work to be seen.&rdquo;</p></div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(11)">&larr; Back</button><button class="btn btn-primary" type="button" onclick="advance(13)">Complete &rarr;</button></div>
+    </div>
+    <!-- 13 -->
+    <div class="screen" id="screen13">
+      <div class="card-body" style="text-align:center;">
+        <div class="completion-icon">&#127775;</div>
+        <h2 class="screen-title" style="text-align:center;">You did the work.</h2>
+        <p class="screen-desc" style="text-align:center;">You just pointed your visibility at something real. You don&rsquo;t have to be everywhere. You get to be clear, steady, and findable.</p>
+        <div class="completed-box">
+          <div class="label">What You Completed Today</div>
+          <p>&#127807; Practiced softening into being seen<br>&#127807; Named your visibility pattern, and what it stirs in your body<br>&#127807; Sorted the busywork from the work that grows your business<br>&#127807; Chose one important task to protect this week<br>&#127807; Named your anchor offer and your simplest invitation</p>
+        </div>
+        <div class="download-card">
+          <p class="title">Download Your Reflections</p>
+          <p class="desc">A formatted record of everything you wrote today, yours to keep.</p>
+          <button class="btn-download" type="button" onclick="downloadPDF()">Download PDF &rarr;</button>
+        </div>
+        <div class="tea-cta">
+          <div class="label">You Don't Have to Do This Alone</div>
+          <h3>Come Have Tea With Us</h3>
+          <a href="https://www.unbrokenpathways.org/isha-gaines-med-lpc" target="_blank" rel="noopener" class="btn-rise">Let's Rise Together &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-bar"><button class="btn btn-ghost" type="button" onclick="advance(12)">&larr; Back</button><span></span></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const TOTAL_SCREENS = 13;
+const GUIDE_TITLE = 'Visibility & Focused Output';
+const PDF_FILE = 'Visibility_and_Focused_Output_Reflections.pdf';
+const PDF_SIGNOFF = 'It is safe for my work to be seen. Keep going, Isha';
+
+let currentScreen = 1;
+
+function stopGuideVideos() {
+  document.querySelectorAll('.video-wrapper video').forEach(function (video) {
+    if (!video.paused) video.pause();
+  });
+}
+
+function initGuideVideos() {
+  document.querySelectorAll('.video-wrapper').forEach(function (wrapper) {
+    const video = wrapper.querySelector('video');
+    const overlay = wrapper.querySelector('.video-play-overlay');
+    if (!video || !overlay) return;
+    const hide = () => overlay.classList.add('hidden');
+    const show = () => overlay.classList.remove('hidden');
+    overlay.addEventListener('click', () => { video.play().then(hide).catch(() => {}); });
+    video.addEventListener('play', hide);
+    video.addEventListener('pause', show);
+    video.addEventListener('ended', show);
+    video.addEventListener('seeking', show);
+    video.addEventListener('seeked', () => { if (!video.paused) hide(); });
+    video.addEventListener('webkitbeginfullscreen', hide);
+    video.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (video.paused || video.ended) { video.play().then(hide).catch(() => {}); } else { video.pause(); }
+    });
+  });
+}
+initGuideVideos();
+
+function advance(n) {
+  stopGuideVideos();
+  stopMeditation();
+  document.getElementById('screen' + currentScreen).classList.remove('active');
+  const next = document.getElementById('screen' + n);
+  next.classList.add('active');
+  const body = next.querySelector('.card-body');
+  if (body) body.scrollTop = 0;
+  currentScreen = n;
+  updateProgress(n);
+  if (window.ON_SCREEN && typeof ON_SCREEN[n] === 'function') ON_SCREEN[n]();
+}
+function updateProgress(step) {
+  const pct = Math.round(((step - 1) / (TOTAL_SCREENS - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('stepLabel').textContent = 'Step ' + step + ' of ' + TOTAL_SCREENS;
+  document.getElementById('stepPct').textContent = pct + '%';
+}
+
+// ── OPTION CHIPS + CARDS ──
+function toggleChip(btn) {
+  const group = btn.parentElement;
+  if (group.hasAttribute('data-single')) {
+    group.querySelectorAll('.selected').forEach(c => { if (c !== btn) c.classList.remove('selected'); });
+    btn.classList.add('selected');
+  } else {
+    const on = !btn.classList.contains('selected');
+    if (on && btn.hasAttribute('data-exclusive')) group.querySelectorAll('.selected').forEach(c => c.classList.remove('selected'));
+    if (on && !btn.hasAttribute('data-exclusive')) group.querySelectorAll('[data-exclusive].selected').forEach(c => c.classList.remove('selected'));
+    btn.classList.toggle('selected', on);
+  }
+  group.dispatchEvent(new Event('change', { bubbles: true }));
+}
+function chosen(id) {
+  const g = document.getElementById(id);
+  return g ? Array.from(g.querySelectorAll('.selected')).map(c => c.dataset.value) : [];
+}
+function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function num(id) { const v = parseFloat(val(id).replace(/[^0-9.]/g, '')); return isNaN(v) ? null : v; }
+function setText(id, t) { const el = document.getElementById(id); if (el) el.textContent = t; }
+
+// ── MEDITATION PLAYER ──
+const audio = document.getElementById('meditationAudio');
+const playBtn = document.getElementById('playBtn');
+const playIcon = document.getElementById('playIcon');
+const pauseIcon = document.getElementById('pauseIcon');
+const progressFill2 = document.getElementById('progressFill2');
+const progressThumb = document.getElementById('progressThumb');
+const progressWrap = document.getElementById('progressWrap');
+const playerCurrent = document.getElementById('playerCurrent');
+const playerDuration = document.getElementById('playerDuration');
+
+function formatTime(s) {
+  if (isNaN(s)) return '0:00';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + sec.toString().padStart(2, '0');
+}
+(function buildWaveform() {
+  const grp = document.getElementById('waveGroup');
+  if (!grp) return;
+  const bars = 60;
+  for (let i = 0; i < bars; i++) {
+    const h = 6 + Math.abs(Math.sin(i * 1.7) * 22 + Math.sin(i * 0.43) * 12);
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', (i / bars) * 400);
+    rect.setAttribute('y', (46 - h) / 2);
+    rect.setAttribute('width', 4);
+    rect.setAttribute('height', h);
+    rect.setAttribute('rx', 1.5);
+    rect.setAttribute('fill', 'rgba(201,146,42,0.28)');
+    rect.setAttribute('class', 'wave-bar');
+    grp.appendChild(rect);
+  }
+})();
+function updateWaveform(progress) {
+  document.querySelectorAll('.wave-bar').forEach((b, i, arr) => {
+    b.setAttribute('fill', i / arr.length <= progress ? 'rgba(201,146,42,0.8)' : 'rgba(201,146,42,0.22)');
+  });
+}
+function showPaused() { if (!playBtn) return; playIcon.style.display = 'block'; pauseIcon.style.display = 'none'; playBtn.classList.remove('playing'); }
+if (audio) {
+  audio.addEventListener('loadedmetadata', () => { playerDuration.textContent = formatTime(audio.duration); });
+  audio.addEventListener('timeupdate', () => {
+    const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+    progressFill2.style.width = pct + '%';
+    progressThumb.style.left = pct + '%';
+    playerCurrent.textContent = formatTime(audio.currentTime);
+    updateWaveform(pct / 100);
+  });
+  audio.addEventListener('ended', showPaused);
+  audio.addEventListener('pause', showPaused);
+}
+function toggleMeditation() {
+  if (!audio) return;
+  if (audio.paused) {
+    audio.play();
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = 'block';
+    playBtn.classList.add('playing');
+  } else {
+    audio.pause();
+  }
+}
+function stopMeditation() { if (audio && !audio.paused) audio.pause(); }
+function skipMeditation(secs) {
+  if (!audio) return;
+  audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + secs));
+}
+if (progressWrap) {
+  progressWrap.addEventListener('click', (e) => {
+    if (!audio || !audio.duration) return;
+    const rect = progressWrap.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+  });
+}
+
+// ── PDF DOWNLOAD ──
+// Every answer element carries data-pdf="<label>"; each screen carries data-section="<part name>".
+function answerOf(el) {
+  if (el.dataset.pdfFn && typeof window[el.dataset.pdfFn] === 'function') return window[el.dataset.pdfFn](el);
+  if (el.matches('textarea, input, select')) return el.value;
+  return Array.from(el.querySelectorAll('.selected')).map(c => c.dataset.value).join(', ');
+}
+function collectAnswers() {
+  const parts = [];
+  document.querySelectorAll('.screen').forEach(s => {
+    const items = [];
+    s.querySelectorAll('[data-pdf]').forEach(el => {
+      if (el.closest('[data-pdf-skip]')) return;
+      const hidden = el.closest('.cond') && getComputedStyle(el.closest('.cond')).display === 'none';
+      if (hidden) return;
+      items.push([el.dataset.pdf, answerOf(el)]);
+    });
+    if (!items.length) return;
+    const sec = s.dataset.section || '';
+    if (parts.length && parts[parts.length - 1][0] === sec) parts[parts.length - 1][1].push(...items);
+    else parts.push([sec, items]);
+  });
+  return parts;
+}
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const margin = 50;
+  const contentW = pageW - margin * 2;
+  let y = margin;
+  function clean(t) { return String(t || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...'); }
+  function addPage() { doc.addPage(); y = margin; drawHeader(); }
+  function checkY(needed) { if (y + needed > pageH - margin) addPage(); }
+  function drawHeader() {
+    doc.setFillColor(32, 52, 69);
+    doc.rect(0, 0, pageW, 36, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(255, 255, 255);
+    doc.text(clean('UNBROKEN · ' + GUIDE_TITLE + ' · Reflections'), margin, 23);
+    doc.setTextColor(32, 52, 69);
+    y = 56;
+  }
+  function sectionRule(label) {
+    checkY(32);
+    doc.setDrawColor(213, 100, 57); doc.setLineWidth(0.5);
+    doc.line(margin, y, pageW - margin, y);
+    y += 5;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(213, 100, 57);
+    doc.text(clean(label).toUpperCase(), margin, y + 8);
+    y += 20;
+    doc.setTextColor(32, 52, 69);
+  }
+  function addLabel(text) {
+    checkY(20);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(32, 52, 69);
+    doc.splitTextToSize(clean(text), contentW).forEach(line => { checkY(14); doc.text(line, margin, y); y += 14; });
+    y += 2;
+  }
+  function addAnswer(text) {
+    const answer = text && String(text).trim() ? clean(String(text).trim()) : '(no response)';
+    const isEmpty = answer === '(no response)';
+    doc.setFont('helvetica', isEmpty ? 'italic' : 'normal');
+    doc.setFontSize(10);
+    if (!isEmpty) {
+      const lines = doc.splitTextToSize(answer, contentW - 16);
+      let i = 0;
+      while (i < lines.length) {
+        const room = Math.max(1, Math.floor((pageH - margin - y - 12) / 14));
+        const chunk = lines.slice(i, i + room);
+        if (chunk.length < Math.min(3, lines.length - i) && y > margin + 60) { addPage(); continue; }
+        const boxH = chunk.length * 14 + 12;
+        doc.setFillColor(253, 246, 227);
+        doc.roundedRect(margin, y - 4, contentW, boxH, 3, 3, 'F');
+        doc.setTextColor(32, 52, 69);
+        chunk.forEach(line => { y += 14; doc.text(line, margin + 8, y - 2); });
+        y += 14;
+        i += chunk.length;
+        if (i < lines.length) addPage();
+      }
+    } else {
+      doc.setTextColor(150, 150, 150);
+      checkY(14);
+      doc.text(answer, margin + 8, y);
+      y += 16;
+    }
+    y += 6;
+  }
+
+  doc.setFillColor(32, 52, 69);
+  doc.rect(0, 0, pageW, pageH, 'F');
+  doc.setFillColor(213, 100, 57);
+  doc.rect(margin, 120, 4, 60, 'F');
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(223, 184, 82);
+  doc.text('THE LIBERATION SERIES', margin + 18, 138);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.setTextColor(255, 255, 255);
+  let ty = 160;
+  doc.splitTextToSize(clean(GUIDE_TITLE), contentW - 20).forEach(line => { doc.text(line, margin + 18, ty); ty += 30; });
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(223, 184, 82);
+  doc.text('My Reflections', margin + 18, ty + 8);
+  doc.setFontSize(9); doc.setTextColor(150, 170, 185);
+  doc.text('Downloaded ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), margin + 18, pageH - 50);
+  doc.setFontSize(8); doc.setTextColor(120, 140, 155);
+  doc.text('These reflections are yours alone. They were never transmitted anywhere.', margin + 18, pageH - 36);
+
+  doc.addPage(); y = margin; drawHeader();
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(32, 52, 69);
+  doc.text('My Reflections', margin, y); y += 24;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(100, 100, 100);
+  doc.text(clean('The Liberation Series · ' + GUIDE_TITLE), margin, y); y += 28;
+
+  collectAnswers().forEach(([section, items]) => {
+    if (section) sectionRule(section);
+    items.forEach(([label, answer]) => { addLabel(label); addAnswer(answer); });
+  });
+
+  checkY(50); y += 10;
+  doc.setDrawColor(213, 100, 57); doc.setLineWidth(0.5);
+  doc.line(margin, y, pageW - margin, y); y += 16;
+  doc.setFont('helvetica', 'italic'); doc.setFontSize(9); doc.setTextColor(213, 100, 57);
+  doc.text(clean(PDF_SIGNOFF), margin, y);
+
+  const totalPages = doc.internal.getNumberOfPages();
+  for (let i = 2; i <= totalPages; i++) {
+    doc.setPage(i);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(150, 150, 150);
+    doc.text('Page ' + (i - 1) + ' of ' + (totalPages - 1), pageW - margin, pageH - 24, { align: 'right' });
+  }
+  doc.save(PDF_FILE);
+}
+
+window.ON_SCREEN = {
+  9: () => {
+    const t = val('important_list');
+    const box = document.getElementById('importantEcho');
+    box.textContent = t ? 'Your important-but-not-urgent list: ' + t.replace(/\s*\n\s*/g, ' · ') : '';
+    box.classList.toggle('visible', !!t);
+  },
+  12: () => {
+    setText('f_offer', val('offer')); setText('f_for', val('offer_for')); setText('f_expense', val('offer_expense'));
+    setText('f_task', val('protect_task') + (val('protect_when') ? ' (' + val('protect_when') + ')' : ''));
+    setText('f_invite', val('offer_invite'));
+  }
+};
+
+</script>
+<style>
+/* Required-answer guard */
+.req-missing { outline: 2px solid #c0392b !important; outline-offset: 2px; border-radius: 8px; }
+.req-msg { display: none; flex-shrink: 0; margin: 0 1rem 0.45rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: #fdf0ef; border: 1px solid #e8b4b0; color: #a93226; font-family: inherit; font-size: 0.74rem; line-height: 1.35; text-align: left; }
+.req-msg.show { display: block; }
+.req-locked { opacity: 0.55; }
+</style>
+<script>
+/* Required-answer guard: the forward/submit button only works once every
+   visible question in the current screen is answered.
+   - textareas, text/email inputs and selects must be filled
+   - radio groups need a choice; sliders must be moved or tapped
+   - [data-req-group="<selector>"] needs at least one matching child (chips, checkboxes, pips)
+   - [data-req-custom="<name>"] uses window.REQ_CUSTOM[name]()
+   - [data-optional] opts a field out (an optional email must still be valid if filled)
+   - [data-req-always] keeps a field required while hidden (e.g. one-at-a-time questions)
+   - [data-req-scope] limits an inner "Next" button to its own block
+   - [data-req-final] on a submit button re-checks every screen */
+(function () {
+  var CFG = Object.assign({
+    screens: '.screen',
+    active: '.screen.active',
+    forward: '.nav-bar .btn-primary',
+    msg: 'Please answer every question on this screen before continuing.'
+  }, window.REQ_CONFIG || {});
+  var CUSTOM = window.REQ_CUSTOM || {};
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var shown = [];
+
+  function hiddenIn(node, root) {
+    for (var n = node; n && n !== root; n = n.parentElement) {
+      if (getComputedStyle(n).display === 'none') return true;
+    }
+    return false;
+  }
+  function skip(el, root) {
+    if (el.closest('[data-optional]')) return true;
+    if (el.closest('[data-req-always]')) return false;
+    return hiddenIn(el.closest('label') || el, root);
+  }
+  function filled(el) {
+    if (el.tagName === 'SELECT') return !!el.value;
+    var v = el.value.trim();
+    if (!v) return false;
+    return el.type !== 'email' || EMAIL_RE.test(v);
+  }
+
+  function requirements(root) {
+    var items = [];
+    root.querySelectorAll('textarea, input[type="text"], input[type="email"], select').forEach(function (el) {
+      if (el.type === 'email' && el.closest('[data-optional]') && !hiddenIn(el, root)) {
+        items.push({ mark: el, ok: function () { return !el.value.trim() || EMAIL_RE.test(el.value.trim()); } });
+        return;
+      }
+      if (skip(el, root)) return;
+      items.push({ mark: el, ok: function () { return filled(el); } });
+    });
+    var radios = {};
+    root.querySelectorAll('input[type="radio"][name]').forEach(function (el) {
+      if (skip(el, root) || radios[el.name]) return;
+      radios[el.name] = true;
+      var name = el.name;
+      var label = el.closest('label') || el;
+      items.push({
+        mark: label.parentElement || label,
+        ok: function () { return !!root.querySelector('input[type="radio"][name="' + CSS.escape(name) + '"]:checked'); }
+      });
+    });
+    root.querySelectorAll('input[type="range"]').forEach(function (el) {
+      if (skip(el, root)) return;
+      items.push({ mark: el.parentElement, ok: function () { return el.dataset.touched === '1'; } });
+    });
+    root.querySelectorAll('[data-req-group]').forEach(function (el) {
+      if (el.closest('[data-optional]') || (!el.closest('[data-req-always]') && hiddenIn(el, root))) return;
+      var sel = el.getAttribute('data-req-group');
+      items.push({ mark: el, ok: function () { return !!el.querySelector(sel); } });
+    });
+    root.querySelectorAll('[data-req-custom]').forEach(function (el) {
+      if (hiddenIn(el, root)) return;
+      var fn = CUSTOM[el.getAttribute('data-req-custom')];
+      if (fn) items.push({ mark: el, ok: function () { return !!fn(el); } });
+    });
+    return items;
+  }
+  function missing(root) {
+    return requirements(root).filter(function (r) { return !r.ok(); });
+  }
+
+  function activeScreen() { return document.querySelector(CFG.active); }
+  function scopeFor(btn) {
+    return btn.closest('[data-req-scope]') || btn.closest(CFG.screens) || activeScreen();
+  }
+  function msgBox(btn) {
+    var host = btn.closest('[data-req-scope]') ? btn : (btn.closest('.nav-bar, .nav') || btn);
+    var prev = host.previousElementSibling;
+    if (prev && prev.classList.contains('req-msg')) return prev;
+    var box = document.createElement('div');
+    box.className = 'req-msg';
+    box.setAttribute('role', 'alert');
+    host.parentNode.insertBefore(box, host);
+    return box;
+  }
+  function clearShown() {
+    shown.forEach(function (r) { r.mark.classList.remove('req-missing'); });
+    shown = [];
+  }
+
+  function block(btn, list, text) {
+    if (list.every(function (r) { return r.mark.matches('input[type="email"]'); })) {
+      text = 'Please enter a valid email address' + (list[0].mark.closest('[data-optional]') ? ', or leave it blank.' : '.');
+    }
+    clearShown();
+    list.forEach(function (r) { r.mark.classList.add('req-missing'); });
+    shown = list;
+    var box = msgBox(btn);
+    box.textContent = text;
+    box.classList.add('show');
+    var first = list[0].mark;
+    if (first.getClientRects().length) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (first.matches('textarea, input, select')) first.focus({ preventScroll: true });
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest(CFG.forward + ', .question-next, [data-req-final]');
+    if (!btn || btn.disabled) return;
+    var screen = activeScreen();
+    if (!screen) return;
+    var inScreen = screen.contains(btn);
+    if (!inScreen && !btn.matches(CFG.forward)) return;
+
+    if (btn.hasAttribute('data-req-final')) {
+      var all = document.querySelectorAll(CFG.screens);
+      for (var i = 0; i < all.length; i++) {
+        var gaps = missing(all[i]);
+        if (!gaps.length) continue;
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (all[i] === screen) block(btn, gaps, screen.getAttribute('data-req-msg') || CFG.msg);
+        else block(btn, gaps, 'Step ' + (i + 1) + ' still has unanswered questions. Please go back and complete it before submitting.');
+        return;
+      }
+      return;
+    }
+
+    var scope = inScreen ? scopeFor(btn) : screen;
+    var gaps = missing(scope);
+    if (!gaps.length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    block(btn, gaps, scope.getAttribute('data-req-msg') || CFG.msg);
+  }, true);
+
+  function refresh() {
+    if (shown.length) {
+      shown = shown.filter(function (r) {
+        if (r.ok()) { r.mark.classList.remove('req-missing'); return false; }
+        return true;
+      });
+      if (!shown.length) document.querySelectorAll('.req-msg.show').forEach(function (b) { b.classList.remove('show'); });
+    }
+    var screen = activeScreen();
+    document.querySelectorAll('.req-locked').forEach(function (b) { b.classList.remove('req-locked'); });
+    if (!screen) return;
+    var btns = Array.prototype.slice.call(screen.querySelectorAll(CFG.forward + ', .question-next'));
+    document.querySelectorAll(CFG.forward).forEach(function (b) { if (!b.closest(CFG.screens) && btns.indexOf(b) < 0) btns.push(b); });
+    btns.forEach(function (b) {
+      var scope = screen.contains(b) ? scopeFor(b) : screen;
+      if (missing(scope).length) b.classList.add('req-locked');
+    });
+  }
+  function later() { setTimeout(refresh, 0); }
+
+  function touch(e) {
+    if (e.target.matches && e.target.matches('input[type="range"]')) e.target.dataset.touched = '1';
+  }
+  document.addEventListener('pointerdown', touch, true);
+  document.addEventListener('keydown', touch, true);
+  document.addEventListener('input', function (e) { touch(e); later(); }, true);
+  document.addEventListener('change', later, true);
+  document.addEventListener('click', function (e) {
+    // a new screen should start without stale warnings
+    if (e.target.closest('.btn-ghost, #btn-back')) {
+      clearShown();
+      document.querySelectorAll('.req-msg.show').forEach(function (b) { b.classList.remove('show'); });
+    }
+    later();
+  });
+  document.addEventListener('keyup', later);
+  refresh();
+})();
+</script>
+</body>
+</html>

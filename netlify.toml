@@ -1,0 +1,21 @@
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.mp3"
+  [headers.values]
+    Content-Type = "audio/mpeg"
+    Accept-Ranges = "bytes"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Content-Type = "video/mp4"
+    Accept-Ranges = "bytes"
